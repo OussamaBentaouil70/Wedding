@@ -10,6 +10,7 @@ import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 import DetailView from './pages/DetailView';
 import ThankYou from './pages/ThankYou';
+import Legal from './pages/Legal';
 
 function App() {
   return (
@@ -26,6 +27,8 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/thank-you" element={<ThankYou />} />
           <Route path="/details/:id" element={<DetailView />} />
+          <Route path="/privacy" element={<Legal doc="privacy" />} />
+          <Route path="/terms" element={<Legal doc="terms" />} />
         </Routes>
       </Layout>
     </Router>

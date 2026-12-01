@@ -4666,3 +4666,115 @@
 @media (max-width: 600px) {
   .included-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Legal pages (Privacy Policy / Terms & Conditions) ── */
+.page-legal {
+  background: var(--color-background);
+}
+
+.legal-shell {
+  margin: 0 auto;
+  max-width: 860px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(197, 168, 128, 0.24);
+  padding: clamp(28px, 5vw, 64px);
+  color: var(--color-text);
+}
+
+.legal-header {
+  padding-bottom: 28px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legal-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.legal-updated {
+  font-family: var(--font-subheading);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  margin-bottom: 22px;
+}
+
+.legal-intro,
+.legal-section p,
+.legal-section li {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--color-text-light);
+}
+
+.legal-intro + .legal-intro,
+.legal-section p + p,
+.legal-section ul + p {
+  margin-top: 12px;
+}
+
+.legal-section {
+  padding-top: 30px;
+}
+
+.legal-section h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+
+.legal-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.legal-section li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.legal-section li + li {
+  margin-top: 8px;
+}
+
+.legal-section li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  font-size: 0.7rem;
+  color: var(--color-gold);
+}
+
+.legal-shell a {
+  color: var(--color-gold-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.legal-shell a:hover {
+  color: var(--color-gold);
+}
+
+.legal-crosslink {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-subheading);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.legal-crosslink a {
+  text-decoration: none;
+}

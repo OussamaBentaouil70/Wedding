@@ -580,3 +580,22 @@
   font-family: var(--font-subheading);
   margin-bottom: 20px;
 }
+
+/* Footer legal links */
+.footer-legal {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.footer-legal a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-legal a:hover {
+  color: var(--color-gold-light);
+}

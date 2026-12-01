@@ -74,6 +74,11 @@ const Footer: React.FC = () => {
       </div>
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} {t('footer.rights')}</p>
+        <nav className="footer-legal" aria-label={t('footer.legal_label')}>
+          <Link to="/terms">{t('footer.terms')}</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/privacy">{t('footer.privacy')}</Link>
+        </nav>
       </div>
     </footer>
   );
