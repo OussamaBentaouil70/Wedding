@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import thankYouImage from '../assets/images/Weddings/24.jpg';
+import thankYouImage from '../assets/images/portugal/weddings/golden-sunset-ceremonies.jpg';
 
 const ThankYou: React.FC = () => {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ const ThankYou: React.FC = () => {
       </section>
 
       <section className="section-padding">
-        <div className="container thank-you-shell reveal">
+        <div className="container thank-you-shell">
           <div className="thank-you-content">
             <h1>{t('thank_you_page.title')}</h1>
             <p className="thank-you-lead">{t('thank_you_page.subtitle')}</p>

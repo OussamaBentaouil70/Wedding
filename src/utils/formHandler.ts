@@ -1,7 +1,9 @@
 /**
- * Marrakech Weddings - Form Submission Utility (PHP Version)
+ * Weddings Planner Portugal - Form Submission Utility (PHP Version)
  * Sends data to our own PHP script for unlimited free emails.
  */
+
+import i18n from '../i18n';
 
 interface FormValues {
   contact_name: string;
@@ -42,7 +44,8 @@ export const submitForm = async (values: FormValues) => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(normalizedValues),
+      // The thank-you email is written in the language the visitor is using.
+      body: JSON.stringify({ ...normalizedValues, language: i18n.language }),
     });
 
     const result = await response.json();
@@ -57,7 +60,7 @@ export const submitForm = async (values: FormValues) => {
     const errorMessage =
       error instanceof Error
         ? error.message
-        : "Oussama, the email could not be sent. Check your hosting/PHP.";
+        : "Your request could not be sent. Please try again.";
     return { success: false, error: errorMessage };
   }
 };

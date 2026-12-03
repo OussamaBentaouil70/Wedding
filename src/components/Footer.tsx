@@ -77,7 +77,7 @@ const Footer: React.FC = () => {
           </p>
           <p className="footer-contact-item">
             <FontAwesomeIcon icon={faEnvelope} className="footer-contact-icon" aria-hidden="true" />
-            <a href="mailto:contact@weddingsplannermorocco.com">contact@weddingsplannermorocco.com</a>
+            <a href="mailto:contact@weddingsplannerportugal.com">contact@weddingsplannerportugal.com</a>
           </p>
         </div>
       </div>
