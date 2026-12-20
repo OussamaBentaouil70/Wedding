@@ -1,0 +1,7 @@
+# Copy to .dev.vars to test the forms locally. On Cloudflare, add the same names as secrets.
+GMAIL_USER=your_new_account@gmail.com
+GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
+# Must be a verified "Send mail as" address in that Gmail account
+FROM_EMAIL=contact@weddingsplannermorocco.com
+# Inbox that receives the inquiries (use the Gmail address itself)
+ADMIN_EMAIL=your_new_account@gmail.com

@@ -11,7 +11,7 @@ import logo            from '../assets/images/logo2.png';
 import weddingHero     from '../assets/images/Weddings/8.jpg';
 import weddingModern   from '../assets/images/Weddings/11.jpg';
 import weddingBohemian from '../assets/images/wedding/bohemian.jpg';
-import weddingVideo    from '../assets/video/Wedding.mp4';
+import weddingVideo    from '../assets/video/wedding-web.mp4';
 
 import privateEventsImg from '../assets/images/Corporate Events/13.jpg';
 import privatePartiesImg from '../assets/images/EVJF - Bachelor Party/8.jpg';

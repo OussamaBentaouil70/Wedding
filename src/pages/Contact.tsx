@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Flatpickr from 'react-flatpickr';
 import * as Flags from 'country-flag-icons/react/3x2';
-import weddingVideo from '../assets/video/Wedding.mp4';
+import weddingVideo from '../assets/video/wedding-web.mp4';
 import weddingImage from '../assets/images/Weddings/8.jpg';
 
 // Form Integration
