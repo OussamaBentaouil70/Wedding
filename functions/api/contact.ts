@@ -6,6 +6,8 @@
  * (locally: .dev.vars, see .dev.vars.example).
  */
 import { Buffer } from 'node:buffer';
+import net from 'node:net';
+import tls from 'node:tls';
 import nodemailer from 'nodemailer';
 
 interface Env {
@@ -125,15 +127,32 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context): Promi
     ['Estimated Budget', budget],
   ];
 
+  const host = env.SMTP_HOST || 'smtp.gmail.com';
   const port = Number(env.SMTP_PORT || 465);
+  const secure = port === 465;
   const transporter = nodemailer.createTransport({
-    host: env.SMTP_HOST || 'smtp.gmail.com',
+    host,
     port,
-    secure: port === 465,
+    secure,
     auth: { user, pass },
     connectionTimeout: 15000,
     greetingTimeout: 15000,
     socketTimeout: 20000,
+    // Open the connection ourselves. Nodemailer's own DNS lookup drops every address on
+    // Cloudflare ("Failed to resolve IPv4 addresses with current network") and then times out;
+    // the Workers runtime resolves the host name itself when it is given the name.
+    getSocket: (_options: unknown, callback: (err: Error | null, socketOptions?: object) => void) => {
+      let done = false;
+      const finish = (err: Error | null, socketOptions?: object) => {
+        if (done) return;
+        done = true;
+        callback(err, socketOptions);
+      };
+      const socket = secure
+        ? tls.connect({ host, port }, () => finish(null, { connection: socket, secured: true }))
+        : net.connect({ host, port }, () => finish(null, { connection: socket }));
+      socket.once('error', (err: Error) => finish(err));
+    },
   });
 
   const from = { name: SITE_NAME, address: env.FROM_EMAIL?.trim() || user };
