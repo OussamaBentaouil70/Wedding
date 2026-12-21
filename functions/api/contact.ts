@@ -231,18 +231,9 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context): Promi
   const from = { name: SITE_NAME, address: env.FROM_EMAIL?.trim() || user };
   const adminEmail = env.ADMIN_EMAIL?.trim() || user;
 
-  // The logo is embedded in the email. A missing logo must never block an inquiry.
-  let logo = `<strong>${SITE_NAME.toUpperCase()}</strong>`;
-  const attachments: Array<{ filename: string; content: Buffer; cid: string }> = [];
-  try {
-    const file = await env.ASSETS.fetch(new URL('/email-logo.png', request.url));
-    if (file.ok && file.headers.get('Content-Type')?.startsWith('image/')) {
-      attachments.push({ filename: 'logo.png', content: Buffer.from(await file.arrayBuffer()), cid: 'logo' });
-      logo = `<img src="cid:logo" width="140" alt="${SITE_NAME}">`;
-    }
-  } catch (error) {
-    console.error('Email logo could not be loaded:', error);
-  }
+  // The logo is linked from the website, not attached: attached (cid) images show up as a
+  // downloadable file in Gmail and are not displayed by some webmail clients.
+  const logo = `<img src="https://www.${SITE_DOMAIN}/email-logo.png" width="140" alt="${SITE_NAME}" style="display:block;margin:0 auto;border:0;width:140px;max-width:140px;height:auto;">`;
 
   // 1. Inquiry to the team
   try {
@@ -251,7 +242,6 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context): Promi
       to: adminEmail,
       replyTo: { name, address: email },
       subject: `PRIVATE INQUIRY: ${name} - ${service}`,
-      attachments,
       text: [
         'New inquiry',
         '',
@@ -292,7 +282,6 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context): Promi
         to: { name, address: email },
         replyTo: from,
         subject: t.subject,
-        attachments,
         text: `${t.hello(name)}\n\n${t.intro}\n\n${t.next}\n\n${SITE_NAME}\nhttps://www.${SITE_DOMAIN}`,
         html: layout(
           lang,
