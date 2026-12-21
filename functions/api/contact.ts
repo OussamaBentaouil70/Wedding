@@ -5,10 +5,80 @@
  * Settings: Cloudflare dashboard > Pages project > Settings > Variables and Secrets
  * (locally: .dev.vars, see .dev.vars.example).
  */
+import { connect } from 'cloudflare:sockets';
 import { Buffer } from 'node:buffer';
-import net from 'node:net';
-import tls from 'node:tls';
+import { Duplex } from 'node:stream';
 import nodemailer from 'nodemailer';
+
+/**
+ * A TLS connection opened with Cloudflare's own socket API, presented as the Node stream
+ * Nodemailer expects (write, data/end/close/error events, setTimeout).
+ */
+class CloudflareSocketStream extends Duplex {
+  readonly opened: Promise<unknown>;
+  private readonly socket: ReturnType<typeof connect>;
+  private readonly writer: WritableStreamDefaultWriter<Uint8Array>;
+  private idleTimer: ReturnType<typeof setTimeout> | undefined;
+  private idleMs = 0;
+  private reading = false;
+
+  constructor(hostname: string, port: number) {
+    super();
+    this.socket = connect({ hostname, port }, { secureTransport: 'on', allowHalfOpen: false });
+    this.writer = this.socket.writable.getWriter();
+    this.opened = this.socket.opened;
+    // Keep a failed connection from surfacing as an unhandled rejection; callers handle it.
+    this.opened.catch(() => {});
+  }
+
+  setTimeout(ms: number) {
+    this.idleMs = ms;
+    this.resetIdle();
+    return this;
+  }
+
+  private resetIdle() {
+    clearTimeout(this.idleTimer);
+    if (this.idleMs > 0 && !this.destroyed) {
+      this.idleTimer = setTimeout(() => this.emit('timeout'), this.idleMs);
+    }
+  }
+
+  _read() {
+    if (this.reading) return;
+    this.reading = true;
+    const reader = this.socket.readable.getReader();
+    const pump = async () => {
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          this.resetIdle();
+          this.push(Buffer.from(value));
+        }
+        this.push(null);
+      } catch (error) {
+        this.destroy(error as Error);
+      }
+    };
+    void pump();
+  }
+
+  _write(chunk: Buffer, _encoding: BufferEncoding, callback: (error?: Error | null) => void) {
+    this.resetIdle();
+    this.writer.write(new Uint8Array(chunk)).then(() => callback(), callback);
+  }
+
+  _final(callback: (error?: Error | null) => void) {
+    this.writer.close().then(() => callback(), callback);
+  }
+
+  _destroy(error: Error | null, callback: (error?: Error | null) => void) {
+    clearTimeout(this.idleTimer);
+    this.socket.close().catch(() => {});
+    callback(error);
+  }
+}
 
 interface Env {
   /** Gmail address that sends the emails */
@@ -127,31 +197,34 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context): Promi
     ['Estimated Budget', budget],
   ];
 
+  // Implicit TLS only (port 465): the connection is encrypted from the start by Cloudflare.
   const host = env.SMTP_HOST || 'smtp.gmail.com';
   const port = Number(env.SMTP_PORT || 465);
-  const secure = port === 465;
   const transporter = nodemailer.createTransport({
     host,
     port,
-    secure,
+    secure: true,
     auth: { user, pass },
     connectionTimeout: 15000,
     greetingTimeout: 15000,
     socketTimeout: 20000,
-    // Open the connection ourselves. Nodemailer's own DNS lookup drops every address on
-    // Cloudflare ("Failed to resolve IPv4 addresses with current network") and then times out;
-    // the Workers runtime resolves the host name itself when it is given the name.
+    // Nodemailer's own networking does not work on Cloudflare (its DNS lookup drops every
+    // address, and node:tls never connects), so it gets a socket from Cloudflare's own API.
     getSocket: (_options: unknown, callback: (err: Error | null, socketOptions?: object) => void) => {
-      let done = false;
-      const finish = (err: Error | null, socketOptions?: object) => {
-        if (done) return;
-        done = true;
-        callback(err, socketOptions);
-      };
-      const socket = secure
-        ? tls.connect({ host, port }, () => finish(null, { connection: socket, secured: true }))
-        : net.connect({ host, port }, () => finish(null, { connection: socket }));
-      socket.once('error', (err: Error) => finish(err));
+      let socket: CloudflareSocketStream;
+      try {
+        socket = new CloudflareSocketStream(host, port);
+      } catch (error) {
+        callback(error as Error);
+        return;
+      }
+      socket.opened.then(
+        () => callback(null, { connection: socket, secured: true }),
+        (error: Error) => {
+          socket.destroy();
+          callback(error);
+        },
+      );
     },
   });
 
