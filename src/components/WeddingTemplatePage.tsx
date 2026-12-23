@@ -1205,7 +1205,7 @@ const WeddingTemplatePage: React.FC<WeddingTemplatePageProps> = ({ contentKey, s
               selectPlaceholder="Select a wedding type"
               requestButtonLabel="Request Wedding Planning"
               successTitle="Wedding request received"
-              successText="Thank you. We’ll be in touch within 24 hours to discuss your wedding plans."
+              successText={t('reservation_form.success_text')}
               initialServiceType={weddingServiceType}
               options={weddingReservationOptions}
             />

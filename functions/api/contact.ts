@@ -110,7 +110,7 @@ const TEXTS = {
     title: 'Thank You',
     hello: (name: string) => `Dear ${name},`,
     intro: `It was a pleasure to receive your inquiry. At ${SITE_NAME}, we specialize in crafting extraordinary stories in the most magical corners of Morocco.`,
-    next: 'Our team is carefully reviewing your vision, and we will reach out to you personally within the next 24 hours to schedule a consultation.',
+    next: 'Our team will carefully take your request into consideration, and we will get back to you as soon as possible.',
     quote: 'Luxury is in each detail, and magic is in the moment.',
   },
   fr: {
@@ -118,7 +118,7 @@ const TEXTS = {
     title: 'Merci',
     hello: (name: string) => `Bonjour ${name},`,
     intro: `Nous avons eu le plaisir de recevoir votre demande. Chez ${SITE_NAME}, nous créons des histoires extraordinaires dans les lieux les plus magiques du Maroc.`,
-    next: 'Notre équipe étudie votre projet avec attention et vous contactera personnellement sous 24 heures pour convenir d’un rendez-vous.',
+    next: 'Notre équipe prendra votre demande en considération avec attention, et nous vous répondrons dans les plus brefs délais.',
     quote: 'Le luxe est dans chaque détail, la magie est dans l’instant.',
   },
 };

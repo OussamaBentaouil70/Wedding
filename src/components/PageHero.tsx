@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import Flatpickr from 'react-flatpickr';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { submitForm } from '../utils/formHandler';
 
 const formatDateToYMD = (date: Date) => {
@@ -46,6 +47,7 @@ const PageHero: React.FC<PageHeroProps> = ({
   showForm = true,
 }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [bgIdx, setBgIdx] = useState(0);
   const [formData, setFormData] = useState({
     contact_name: '',
@@ -155,7 +157,7 @@ const PageHero: React.FC<PageHeroProps> = ({
               <div className="page-hero-form-success">
                 <Check size={34} />
                 <h3>Request Received!</h3>
-                <p>We'll be in touch within 24 hours to begin planning your event.</p>
+                <p>{t('reservation_form.success_text')}</p>
               </div>
             ) : (
               <form className="page-hero-form" onSubmit={handleSubmit}>
