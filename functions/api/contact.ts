@@ -120,7 +120,7 @@ const TEXTS: Record<'en' | 'fr' | 'es' | 'de' | 'it' | 'nl', ThankYouText> = {
     title: 'Thank You',
     hello: (name) => `Dear ${name},`,
     intro: `It was a pleasure to receive your inquiry. At ${SITE_NAME}, we specialize in crafting extraordinary stories in the most magical corners of Portugal.`,
-    next: 'Our team is carefully reviewing your vision, and we will reach out to you personally within the next 24 hours to schedule a consultation.',
+    next: 'Our team will carefully take your request into consideration, and we will get back to you as soon as possible.',
     quote: 'Luxury is in each detail, and magic is in the moment.',
   },
   fr: {
@@ -128,7 +128,7 @@ const TEXTS: Record<'en' | 'fr' | 'es' | 'de' | 'it' | 'nl', ThankYouText> = {
     title: 'Merci',
     hello: (name) => `Bonjour ${name},`,
     intro: `Nous avons eu le plaisir de recevoir votre demande. Chez ${SITE_NAME}, nous créons des histoires extraordinaires dans les lieux les plus magiques du Portugal.`,
-    next: 'Notre équipe étudie votre projet avec attention et vous contactera personnellement sous 24 heures pour convenir d’un rendez-vous.',
+    next: 'Notre équipe prendra votre demande en considération avec attention, et nous vous répondrons dans les plus brefs délais.',
     quote: 'Le luxe est dans chaque détail, la magie est dans l’instant.',
   },
   es: {
@@ -136,7 +136,7 @@ const TEXTS: Record<'en' | 'fr' | 'es' | 'de' | 'it' | 'nl', ThankYouText> = {
     title: 'Gracias',
     hello: (name) => `Hola, ${name}:`,
     intro: `Ha sido un placer recibir su solicitud. En ${SITE_NAME} creamos historias extraordinarias en los rincones más mágicos de Portugal.`,
-    next: 'Nuestro equipo está estudiando su proyecto con atención y se pondrá en contacto personalmente con usted en las próximas 24 horas para concertar una consulta.',
+    next: 'Nuestro equipo tendrá en cuenta su solicitud con atención, y le responderemos lo antes posible.',
     quote: 'El lujo está en cada detalle y la magia, en el momento.',
   },
   de: {
@@ -144,7 +144,7 @@ const TEXTS: Record<'en' | 'fr' | 'es' | 'de' | 'it' | 'nl', ThankYouText> = {
     title: 'Vielen Dank',
     hello: (name) => `Guten Tag ${name},`,
     intro: `wir haben uns sehr über Ihre Anfrage gefreut. Bei ${SITE_NAME} gestalten wir außergewöhnliche Geschichten an den magischsten Orten Portugals.`,
-    next: 'Unser Team sieht sich Ihre Wünsche sorgfältig an und meldet sich innerhalb von 24 Stunden persönlich bei Ihnen, um ein Beratungsgespräch zu vereinbaren.',
+    next: 'Unser Team wird Ihre Anfrage sorgfältig prüfen, und wir melden uns so schnell wie möglich bei Ihnen.',
     quote: 'Luxus steckt in jedem Detail, Magie liegt im Augenblick.',
   },
   it: {
@@ -152,7 +152,7 @@ const TEXTS: Record<'en' | 'fr' | 'es' | 'de' | 'it' | 'nl', ThankYouText> = {
     title: 'Grazie',
     hello: (name) => `Ciao ${name},`,
     intro: `È stato un piacere ricevere la tua richiesta. ${SITE_NAME} crea storie straordinarie negli angoli più magici del Portogallo.`,
-    next: 'Il nostro team sta esaminando con cura il tuo progetto e ti contatterà personalmente entro 24 ore per fissare una consulenza.',
+    next: 'Il nostro team prenderà in considerazione con attenzione la tua richiesta, e ti risponderemo il prima possibile.',
     quote: 'Il lusso è in ogni dettaglio, la magia è nel momento.',
   },
   nl: {
@@ -160,7 +160,7 @@ const TEXTS: Record<'en' | 'fr' | 'es' | 'de' | 'it' | 'nl', ThankYouText> = {
     title: 'Bedankt',
     hello: (name) => `Beste ${name},`,
     intro: `Wat fijn dat wij uw aanvraag mochten ontvangen. Bij ${SITE_NAME} creëren wij buitengewone verhalen op de meest magische plekken van Portugal.`,
-    next: 'Ons team bekijkt uw wensen met zorg en neemt binnen 24 uur persoonlijk contact met u op om een gesprek in te plannen.',
+    next: 'Ons team neemt uw aanvraag zorgvuldig in behandeling, en wij nemen zo snel mogelijk contact met u op.',
     quote: 'Luxe zit in elk detail, magie zit in het moment.',
   },
 };
