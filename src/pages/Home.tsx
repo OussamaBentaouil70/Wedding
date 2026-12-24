@@ -11,7 +11,7 @@ import logo            from '../assets/images/logo-portugal.png';
 import weddingHero     from '../assets/images/portugal/home/who-we-are.jpg';
 import weddingModern   from '../assets/images/portugal/home/wedding-details-home-page.jpg';
 import weddingBohemian from '../assets/images/portugal/home/wedding-garden-home-page.jpg';
-import weddingVideo    from '../assets/video/portugal-hero.mp4';
+import weddingVideo    from '../assets/video/portugal-web.mp4';
 import lisbonWeddingImg from '../assets/images/portugal/home/lisbon-weddings.jpg';
 import coastalWeddingImg from '../assets/images/portugal/home/coastal-weddings.jpg';
 import coastalEstateImg from '../assets/images/portugal/home/coastal-estate-weddings.jpg';

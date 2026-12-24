@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and Cloudflare local files
+.env
+.env.local
+.dev.vars
+.wrangler
+.env.*
+!.env.example
+!.dev.vars.example

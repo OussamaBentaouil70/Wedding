@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { galleryCollections as baseCollections } from '../data/galleryCollections';
 
 // Imports
-import galleryHero from '../assets/video/portugal-hero.mp4';
+import galleryHero from '../assets/video/portugal-web.mp4';
 
 const Gallery: React.FC = () => {
   const { t } = useTranslation();

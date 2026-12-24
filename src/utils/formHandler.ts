@@ -1,6 +1,6 @@
 /**
- * Weddings Planner Portugal - Form Submission Utility (PHP Version)
- * Sends data to our own PHP script for unlimited free emails.
+ * Weddings Planner Portugal - form submission utility.
+ * Sends the form to the Cloudflare Pages Function in functions/api/contact.ts.
  */
 
 import i18n from '../i18n';
@@ -23,11 +23,7 @@ interface FormValues {
 
 export const submitForm = async (values: FormValues) => {
   try {
-    const endpoint =
-      import.meta.env.VITE_FORM_ENDPOINT ||
-      (import.meta.env.PROD ? "/send_email.php" : "/api/send_email.php");
-
-    // Normalize values across different form variants before sending to PHP.
+    // Normalize values across different form variants before sending.
     const normalizedValues: FormValues = {
       ...values,
       preferred_date:
@@ -38,8 +34,7 @@ export const submitForm = async (values: FormValues) => {
       preferred_location: values.preferred_location ?? values.destinations_in_mind ?? '',
     };
 
-    // In production use real PHP endpoint, in dev use Vite proxy fallback
-    const response = await fetch(endpoint, {
+    const response = await fetch("/api/contact", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -56,7 +51,7 @@ export const submitForm = async (values: FormValues) => {
       throw new Error(result.message || "Server Error");
     }
   } catch (error) {
-    console.error("PHP Submission Error:", error);
+    console.error("Form submission error:", error);
     const errorMessage =
       error instanceof Error
         ? error.message
